@@ -1,6 +1,6 @@
 package com.saucedemo.stepdefinitions;
 
-import com.saucedemo.tasks.AddTwoProducts;
+import com.saucedemo.tasks.AddProducts;
 import com.saucedemo.tasks.CompletePurchase;
 import com.saucedemo.tasks.Login;
 import com.saucedemo.ui.CheckoutPage;
@@ -10,7 +10,6 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.model.environment.EnvironmentSpecificConfiguration;
-import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actors.OnStage;
@@ -21,10 +20,11 @@ import net.serenitybdd.annotations.Managed;
 import net.thucydides.model.util.EnvironmentVariables;
 import org.openqa.selenium.WebDriver;
 
+import static com.saucedemo.ui.CheckoutPage.ITEMS_DEL_CARRITO;
 import static com.saucedemo.utils.Constants.*;
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
-import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
-import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
+import static net.serenitybdd.screenplay.actors.OnStage.*;
+import static org.hamcrest.Matchers.equalTo;
 
 public class ShoppingStepDefinitions {
 
@@ -57,10 +57,10 @@ public class ShoppingStepDefinitions {
         );
     }
 
-    @When("agrega dos productos al carrito")
-    public void agregaDosProductosAlCarrito() {
+    @When("agrega los productos {string} y {string} al carrito")
+    public void agregaProductosAlCarrito(String producto1, String producto2) {
         theActorInTheSpotlight().attemptsTo(
-                AddTwoProducts.toCart()
+                AddProducts.toCart(producto1, producto2)
         );
     }
 
@@ -74,12 +74,12 @@ public class ShoppingStepDefinitions {
                 seeThat(
                         WebElementQuestion.the(CheckoutPage.TITULO_PAGINA),
                         WebElementStateMatchers.containsText("Your Cart")),
-                seeThat(
-                        WebElementQuestion.the(CheckoutPage.NOMBRE_PRODUCTO_BACKPACK),
-                        WebElementStateMatchers.containsText("Sauce Labs Backpack")),
-                seeThat(
-                        WebElementQuestion.the(CheckoutPage.NOMBRE_PRODUCTO_BIKE_LIGHT),
-                        WebElementStateMatchers.containsText("Sauce Labs Bike Light"))
+                seeThat("Cantidad de productos en el carrito",
+                        actor -> ITEMS_DEL_CARRITO.resolveAllFor(actor).size(),
+                        equalTo(2)),
+                seeThat("El carrito tiene productos",
+                        actor -> !ITEMS_DEL_CARRITO.resolveAllFor(actor).isEmpty()
+                )
         );
     }
 

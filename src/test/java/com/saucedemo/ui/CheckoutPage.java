@@ -8,10 +8,8 @@ public class CheckoutPage {
     // Carrito
     public static final Target TITULO_PAGINA = Target.the("título de la página")
             .located(By.cssSelector("[data-test='title']"));
-    public static final Target NOMBRE_PRODUCTO_BACKPACK = Target.the("nombre de la mochila")
-            .located(By.cssSelector("[data-test='item-4-title-link'] [data-test='inventory-item-name']"));
-    public static final Target NOMBRE_PRODUCTO_BIKE_LIGHT = Target.the("nombre de la luz de bicicleta")
-            .located(By.cssSelector("[data-test='item-0-title-link'] [data-test='inventory-item-name']"));
+    public static final Target ITEMS_DEL_CARRITO = Target.the("Items del carrito")
+            .located(By.cssSelector("[data-test='inventory-item-name']"));
     public static final Target BOTON_CHECKOUT = Target.the("botón de checkout")
             .located(By.cssSelector("[data-test='checkout']"));
 
