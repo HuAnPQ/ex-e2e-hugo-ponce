@@ -28,7 +28,7 @@ import static org.hamcrest.Matchers.equalTo;
 
 public class ShoppingStepDefinitions {
 
-    @Managed(driver = "chrome")
+    //@Managed(driver = "chrome")
     private WebDriver browser;
     private static EnvironmentVariables environmentVariables;
 
